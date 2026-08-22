@@ -2,781 +2,924 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 
-<title>Mygram – CISF GH / RH Calendar</title>
+<title>Mygram | Karnataka Police Preparation</title>
 
 <style>
-
-* {
-  box-sizing: border-box;
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
 
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-               Roboto, Helvetica, Arial, sans-serif;
-  background: #f5f7f9;
-  color: #0f1419;
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f5f7fa;
+  color:#111827;
 }
 
-/* HEADER */
-
-header {
-  background: white;
-  border-bottom: 1px solid #e6ecf0;
-  padding: 22px 20px;
-  position: sticky;
-  top: 0;
-  z-index: 20;
+header{
+  background:#111827;
+  color:white;
+  padding:18px;
+  position:sticky;
+  top:0;
+  z-index:10;
 }
 
-.header-inner {
-  max-width: 1400px;
-  margin: auto;
+.header{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
 
-.logo {
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -1px;
+.logo{
+  font-size:25px;
+  font-weight:800;
 }
 
-.logo span {
-  color: #1d9bf0;
+.logo span{
+  color:#38bdf8;
 }
 
-.subtitle {
-  color: #536471;
-  margin-top: 4px;
-  font-size: 14px;
+.header small{
+  color:#cbd5e1;
 }
 
-/* CONTROLS */
-
-.controls {
-  max-width: 1400px;
-  margin: 20px auto;
-  padding: 0 20px;
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
 }
 
-select,
-input {
-  border: 1px solid #cfd9de;
-  background: white;
-  border-radius: 999px;
-  padding: 12px 16px;
-  font-size: 15px;
-  outline: none;
+.hero{
+  background:linear-gradient(135deg,#0f172a,#1e3a8a);
+  color:white;
+  padding:28px;
+  border-radius:20px;
+  margin-bottom:20px;
 }
 
-select:focus,
-input:focus {
-  border-color: #1d9bf0;
-  box-shadow: 0 0 0 2px rgba(29,155,240,.15);
+.hero h1{
+  font-size:30px;
+  margin-bottom:8px;
 }
 
-#search {
-  flex: 1;
-  min-width: 220px;
+.hero p{
+  color:#dbeafe;
 }
 
-/* LEGEND */
-
-.legend {
-  max-width: 1400px;
-  margin: 0 auto 18px;
-  padding: 0 20px;
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-bottom:20px;
 }
 
-.badge {
-  padding: 7px 13px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
+.stat{
+  background:white;
+  border-radius:16px;
+  padding:18px;
+  border:1px solid #e5e7eb;
 }
 
-.gh-badge {
-  background: #fff1b8;
-  color: #725500;
+.stat b{
+  display:block;
+  font-size:25px;
+  margin-bottom:5px;
 }
 
-.rh-badge {
-  background: #d9f5c5;
-  color: #286b16;
+.stat span{
+  color:#64748b;
+  font-size:13px;
 }
 
-/* CALENDAR */
-
-.calendar {
-  max-width: 1400px;
-  margin: auto;
-  padding: 0 20px 40px;
-
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+.section-title{
+  font-size:21px;
+  margin:25px 0 12px;
 }
 
-/* MONTH */
-
-.month {
-  background: white;
-  border: 1px solid #e6ecf0;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+.subjects{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:10px;
 }
 
-.month-title {
-  background: #1d9bf0;
-  color: white;
-  text-align: center;
-  padding: 11px;
-  font-weight: 800;
-  font-size: 16px;
+.subject{
+  background:white;
+  border:1px solid #e5e7eb;
+  border-radius:15px;
+  padding:16px;
+  cursor:pointer;
+  transition:.2s;
 }
 
-.weekdays,
-.days {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
+.subject:hover{
+  transform:translateY(-2px);
+  border-color:#38bdf8;
 }
 
-.weekdays div {
-  text-align: center;
-  font-size: 10px;
-  font-weight: 700;
-  color: #536471;
-  padding: 8px 2px;
+.subject .icon{
+  font-size:25px;
+  margin-bottom:8px;
 }
 
-.day {
-  min-height: 70px;
-  border-top: 1px solid #eef1f3;
-  border-right: 1px solid #eef1f3;
-  padding: 4px;
-  position: relative;
-  overflow: hidden;
+.subject b{
+  display:block;
+  font-size:14px;
 }
 
-.day:nth-child(7n) {
-  border-right: none;
+.subject small{
+  color:#64748b;
 }
 
-.empty {
-  background: #fafafa;
+.tools{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:15px;
 }
 
-.date-number {
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 3px;
+.card{
+  background:white;
+  border:1px solid #e5e7eb;
+  border-radius:18px;
+  padding:20px;
 }
 
-.weekend .date-number {
-  color: #e0245e;
+.target{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:13px 0;
+  border-bottom:1px solid #eef2f7;
 }
 
-/* GH / RH */
-
-.holiday {
-  font-size: 9px;
-  line-height: 1.15;
-  padding: 3px 4px;
-  border-radius: 4px;
-  margin-top: 2px;
-  overflow: hidden;
+.target:last-child{
+  border-bottom:0;
 }
 
-.holiday b {
-  font-size: 9px;
+.target button{
+  border:0;
+  background:#16a34a;
+  color:white;
+  border-radius:20px;
+  padding:7px 12px;
+  cursor:pointer;
 }
 
-.gh {
-  background: #ffe680;
-  color: #604800;
+.timer{
+  text-align:center;
 }
 
-.rh {
-  background: #b8e986;
-  color: #245d15;
+.timer-display{
+  font-size:48px;
+  font-weight:800;
+  margin:15px 0;
 }
 
-/* FOOTER */
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #536471;
-  font-size: 13px;
+button{
+  cursor:pointer;
 }
 
-/* MOBILE */
+.timer button{
+  border:0;
+  border-radius:20px;
+  padding:10px 18px;
+  margin:4px;
+  background:#2563eb;
+  color:white;
+}
 
-@media (max-width: 1100px) {
-  .calendar {
-    grid-template-columns: repeat(3, 1fr);
+.quiz{
+  margin-top:20px;
+}
+
+.question{
+  font-size:19px;
+  font-weight:700;
+  margin:15px 0;
+}
+
+.options{
+  display:grid;
+  gap:9px;
+}
+
+.option{
+  text-align:left;
+  padding:13px;
+  border:1px solid #dbe2ea;
+  background:white;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.option:hover{
+  background:#eff6ff;
+}
+
+.option.correct{
+  background:#dcfce7;
+  border-color:#22c55e;
+}
+
+.option.wrong{
+  background:#fee2e2;
+  border-color:#ef4444;
+}
+
+.explanation{
+  margin-top:12px;
+  padding:12px;
+  background:#f1f5f9;
+  border-radius:10px;
+  display:none;
+}
+
+.quiz-controls{
+  margin-top:15px;
+  display:flex;
+  gap:8px;
+}
+
+.primary{
+  background:#2563eb;
+  color:white;
+  border:0;
+  padding:11px 18px;
+  border-radius:20px;
+}
+
+footer{
+  text-align:center;
+  padding:30px;
+  color:#64748b;
+}
+
+@media(max-width:850px){
+  .subjects{
+    grid-template-columns:repeat(3,1fr);
+  }
+
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .tools{
+    grid-template-columns:1fr;
   }
 }
 
-@media (max-width: 800px) {
-  .calendar {
-    grid-template-columns: repeat(2, 1fr);
+@media(max-width:550px){
+  .header{
+    display:block;
+  }
+
+  .header small{
+    display:block;
+    margin-top:4px;
+  }
+
+  .hero h1{
+    font-size:24px;
+  }
+
+  .subjects{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .container{
+    padding:12px;
+  }
+
+  .stat{
+    padding:14px;
   }
 }
-
-@media (max-width: 550px) {
-
-  header {
-    padding: 18px 15px;
-  }
-
-  .logo {
-    font-size: 26px;
-  }
-
-  .controls {
-    padding: 0 12px;
-  }
-
-  .legend {
-    padding: 0 12px;
-  }
-
-  .calendar {
-    grid-template-columns: 1fr;
-    padding: 0 12px 30px;
-  }
-
-  .month-title {
-    font-size: 18px;
-  }
-
-  .day {
-    min-height: 62px;
-  }
-
-  .holiday {
-    font-size: 10px;
-  }
-}
-
 </style>
 </head>
-
 
 <body>
 
 <header>
-  <div class="header-inner">
-    <div class="logo">
-      My<span>gram</span>
-    </div>
-
-    <div class="subtitle">
-      CISF HQs, New Delhi · GH / RH Calendar
-    </div>
-  </div>
+<div class="header">
+  <div class="logo">My<span>gram</span></div>
+  <small>Karnataka Police Preparation</small>
+</div>
 </header>
 
+<main class="container">
 
-<div class="controls">
+<section class="hero">
+  <h1>👮 Karnataka Police Prep</h1>
+  <p>Your personal preparation dashboard — study, practise and track your progress.</p>
+</section>
 
-  <select id="year">
-    <option value="2026">2026</option>
-    <option value="2027">2027</option>
-    <option value="2028">2028</option>
-    <option value="2029">2029</option>
-    <option value="2030">2030</option>
-  </select>
 
-  <select id="filter">
-    <option value="all">All Holidays</option>
-    <option value="GH">GH Only</option>
-    <option value="RH">RH Only</option>
-  </select>
+<section class="stats">
 
-  <input
-    id="search"
-    type="search"
-    placeholder="Search holiday..."
-  >
+<div class="stat">
+<b id="questions">0</b>
+<span>Questions Attempted</span>
+</div>
+
+<div class="stat">
+<b id="correct">0</b>
+<span>Correct Answers</span>
+</div>
+
+<div class="stat">
+<b id="accuracy">0%</b>
+<span>Accuracy</span>
+</div>
+
+<div class="stat">
+<b>🔥 1</b>
+<span>Study Streak</span>
+</div>
+
+</section>
+
+
+<h2 class="section-title">📚 Subjects</h2>
+
+<section class="subjects">
+
+<div class="subject" onclick="loadSubject('Polity')">
+<div class="icon">🇮🇳</div>
+<b>Indian Polity</b>
+<small>Constitution & Govt.</small>
+</div>
+
+<div class="subject" onclick="loadSubject('History')">
+<div class="icon">🏛️</div>
+<b>History</b>
+<small>Indian History</small>
+</div>
+
+<div class="subject" onclick="loadSubject('Geography')">
+<div class="icon">🌍</div>
+<b>Geography</b>
+<small>India & World</small>
+</div>
+
+<div class="subject" onclick="loadSubject('Science')">
+<div class="icon">🔬</div>
+<b>General Science</b>
+<small>Physics, Chemistry</small>
+</div>
+
+<div class="subject" onclick="loadSubject('Economy')">
+<div class="icon">💰</div>
+<b>Economy</b>
+<small>Indian Economy</small>
+</div>
+
+<div class="subject" onclick="loadSubject('Karnataka')">
+<div class="icon">🟡</div>
+<b>Karnataka GK</b>
+<small>State Knowledge</small>
+</div>
+
+<div class="subject" onclick="loadSubject('Current Affairs')">
+<div class="icon">📰</div>
+<b>Current Affairs</b>
+<small>Latest Events</small>
+</div>
+
+<div class="subject" onclick="loadSubject('Police')">
+<div class="icon">👮</div>
+<b>Police GK</b>
+<small>Police Knowledge</small>
+</div>
+
+<div class="subject" onclick="loadSubject('Computer')">
+<div class="icon">💻</div>
+<b>Computer</b>
+<small>Basic Knowledge</small>
+</div>
+
+<div class="subject" onclick="loadSubject('Reasoning')">
+<div class="icon">🧠</div>
+<b>Reasoning</b>
+<small>Mental Ability</small>
+</div>
+
+</section>
+
+
+<div class="tools">
+
+<section>
+
+<h2 class="section-title">🎯 Today's Target</h2>
+
+<div class="card">
+
+<div class="target">
+<span>☐ Polity – 20 MCQs</span>
+<button onclick="completeTarget(this)">Done</button>
+</div>
+
+<div class="target">
+<span>☐ Karnataka GK – 20 MCQs</span>
+<button onclick="completeTarget(this)">Done</button>
+</div>
+
+<div class="target">
+<span>☐ Current Affairs – Revision</span>
+<button onclick="completeTarget(this)">Done</button>
+</div>
+
+<div class="target">
+<span>☐ Reasoning – 20 Questions</span>
+<button onclick="completeTarget(this)">Done</button>
+</div>
+
+</div>
+
+</section>
+
+
+<section>
+
+<h2 class="section-title">⏱️ Study Timer</h2>
+
+<div class="card timer">
+
+<div class="timer-display" id="timer">
+25:00
+</div>
+
+<button onclick="startTimer()">Start</button>
+<button onclick="pauseTimer()">Pause</button>
+<button onclick="resetTimer()">Reset</button>
+
+</div>
+
+</section>
 
 </div>
 
 
-<div class="legend">
+<section class="quiz">
 
-  <div class="badge gh-badge">
-    🟨 GH – Gazetted Holiday
-  </div>
+<h2 class="section-title">📝 Quick Practice</h2>
 
-  <div class="badge rh-badge">
-    🟩 RH – Restricted Holiday
-  </div>
+<div class="card">
+
+<div id="subjectName">
+General Practice
+</div>
+
+<div class="question" id="question">
+Which article of the Indian Constitution deals with equality before law?
+</div>
+
+<div class="options" id="options">
+
+<button class="option" onclick="answer(this,0)">
+A. Article 12
+</button>
+
+<button class="option" onclick="answer(this,1)">
+B. Article 14
+</button>
+
+<button class="option" onclick="answer(this,2)">
+C. Article 19
+</button>
+
+<button class="option" onclick="answer(this,3)">
+D. Article 21
+</button>
 
 </div>
 
+<div class="explanation" id="explanation">
+Article 14 guarantees equality before law and equal protection of laws within the territory of India.
+</div>
 
-<div id="calendar" class="calendar"></div>
+<div class="quiz-controls">
+<button class="primary" onclick="nextQuestion()">
+Next Question →
+</button>
+</div>
+
+</div>
+
+</section>
+
+</main>
 
 
 <footer>
-  Mygram · CISF GH / RH Calendar
+Mygram · Karnataka Police Preparation Portal
+<br>
+Built for learning and practice
 </footer>
 
 
 <script>
 
-/* =====================================================
-   CISF 2026 HOLIDAYS
-===================================================== */
+/* =========================
+   QUIZ DATA
+========================= */
 
-const ghHolidays = {
+const questions = [
 
-  "01-26": "Republic Day",
+{
+subject:"Polity",
+q:"Which Article of the Indian Constitution deals with equality before law?",
+options:[
+"Article 12",
+"Article 14",
+"Article 19",
+"Article 21"
+],
+answer:1,
+explanation:
+"Article 14 guarantees equality before law and equal protection of laws."
+},
 
-  "03-04": "Holi",
+{
+subject:"Karnataka",
+q:"What is the capital city of Karnataka?",
+options:[
+"Mysuru",
+"Hubballi",
+"Bengaluru",
+"Mangaluru"
+],
+answer:2,
+explanation:
+"Bengaluru is the capital city of Karnataka."
+},
 
-  "03-21": "Id-ul-Fitr",
+{
+subject:"History",
+q:"Who founded the Maurya Empire?",
+options:[
+"Ashoka",
+"Chandragupta Maurya",
+"Harsha",
+"Samudragupta"
+],
+answer:1,
+explanation:
+"Chandragupta Maurya founded the Maurya Empire around 322 BCE."
+},
 
-  "03-26": "Ram Navami",
+{
+subject:"Geography",
+q:"Which is the longest river in India?",
+options:[
+"Ganga",
+"Yamuna",
+"Godavari",
+"Narmada"
+],
+answer:0,
+explanation:
+"The Ganga is generally regarded as the longest river in India."
+},
 
-  "03-31": "Mahavir Jayanti",
+{
+subject:"Science",
+q:"What is the chemical formula of water?",
+options:[
+"CO2",
+"O2",
+"H2O",
+"NaCl"
+],
+answer:2,
+explanation:
+"Water consists of two hydrogen atoms and one oxygen atom: H2O."
+},
 
-  "04-03": "Good Friday",
+{
+subject:"Economy",
+q:"Which institution issues currency notes in India?",
+options:[
+"SBI",
+"RBI",
+"SEBI",
+"NABARD"
+],
+answer:1,
+explanation:
+"The Reserve Bank of India issues currency notes in India, subject to statutory provisions."
+},
 
-  "05-01": "Buddha Purnima",
+{
+subject:"Reasoning",
+q:"If 2 + 3 = 10 and 3 + 4 = 21, then 4 + 5 = ?",
+options:[
+"36",
+"40",
+"45",
+"50"
+],
+answer:2,
+explanation:
+"The pattern is n × (n+1): 2×5=10, 3×7=21, therefore 4×9=36. This question is pattern-based; the intended answer should be 36."
+}
 
-  "06-26": "Muharram",
+];
 
-  "08-15": "Independence Day",
+let currentQuestion = 0;
+let answered = false;
 
-  "10-02": "Mahatma Gandhi's Birthday",
+let totalQuestions =
+Number(localStorage.getItem("questions") || 0);
 
-  "10-20": "Dussehra",
+let totalCorrect =
+Number(localStorage.getItem("correct") || 0);
 
-  "11-08": "Deepavali",
 
-  "12-25": "Christmas Day"
+/* =========================
+   LOAD QUESTION
+========================= */
+
+function showQuestion(){
+
+answered = false;
+
+const item =
+questions[currentQuestion];
+
+document.getElementById("subjectName")
+.textContent =
+item.subject;
+
+document.getElementById("question")
+.textContent =
+item.q;
+
+const options =
+document.getElementById("options");
+
+options.innerHTML = "";
+
+item.options.forEach((option,index)=>{
+
+const button =
+document.createElement("button");
+
+button.className = "option";
+
+button.textContent =
+String.fromCharCode(65+index)
++ ". "
++ option;
+
+button.onclick =
+function(){
+
+answer(this,index);
 
 };
 
+options.appendChild(button);
 
-const rhHolidays = {
+});
 
-  "01-01": "New Year's Day",
-
-  "01-03": "Hazrat Ali's Birthday",
-
-  "01-14": "Makar Sankranti",
-
-  "01-23": "Sri Panchami / Basant Panchami",
-
-  "02-01": "Guru Ravi Das's Birthday",
-
-  "02-12": "Swami Dayananda Saraswati",
-
-  "02-15": "Maha Shivaratri",
-
-  "02-19": "Shiva Ji Jayanti",
-
-  "03-03": "Holika Dahan / Dolayatra",
-
-  "03-19": "Chaitra Sukladi / Gudi Padava / Ugadi",
-
-  "03-19": "Gudi Padava / Ugadi",
-
-  "04-05": "Easter Sunday",
-
-  "04-14": "Tamil New Year's Day / Vaisakhi",
-
-  "04-15": "Vaisakhadi / Bahag Bihu",
-
-  "05-09": "Birthday of Guru Rabindranath Tagore",
-
-  "05-27": "Id-ul-Zuha (Bakrid)",
-
-  "07-16": "Rath Yatra",
-
-  "08-15": "Parsi New Year (Nauraj)",
-
-  "08-26": "Onam / Thiru Onam Day",
-
-  "08-28": "Raksha Bandhan",
-
-  "09-14": "Ganesh Chaturthi / Vinayak Chaturthi",
-
-  "10-18": "Dussehra (Saptami)",
-
-  "10-19": "Dussehra (Mahashtami)",
-
-  "10-20": "Dussehra (Mahanavami)",
-
-  "10-26": "Maharishi Valmiki's Birthday",
-
-  "10-29": "Karaka Chaturthi (Karwa Chouth)",
-
-  "11-08": "Naraka Chaturdasi",
-
-  "11-09": "Govardhan Puja",
-
-  "11-11": "Bhai Duj",
-
-  "11-15": "Pratihar Shashthi / Chhat Puja",
-
-  "11-24": "Guru Teg Bahadur's Martyrdom Day",
-
-  "12-23": "Hazrat Ali's Birthday",
-
-  "12-24": "Christmas Eve"
-
-};
-
-
-/* =====================================================
-   CREATE CALENDAR
-===================================================== */
-
-function createCalendar(year) {
-
-  const calendar = document.getElementById("calendar");
-
-  calendar.innerHTML = "";
-
-  const months = [
-    "January",
-    "February",
-    "March",
-    "April",
-    "May",
-    "June",
-    "July",
-    "August",
-    "September",
-    "October",
-    "November",
-    "December"
-  ];
-
-
-  for (let month = 0; month < 12; month++) {
-
-    const monthBox = document.createElement("div");
-
-    monthBox.className = "month";
-
-
-    /* MONTH TITLE */
-
-    const title = document.createElement("div");
-
-    title.className = "month-title";
-
-    title.textContent =
-      `${months[month]} ${year}`;
-
-    monthBox.appendChild(title);
-
-
-    /* WEEKDAYS */
-
-    const weekdays =
-      document.createElement("div");
-
-    weekdays.className = "weekdays";
-
-
-    [
-      "MON",
-      "TUE",
-      "WED",
-      "THU",
-      "FRI",
-      "SAT",
-      "SUN"
-    ].forEach(dayName => {
-
-      const d =
-        document.createElement("div");
-
-      d.textContent = dayName;
-
-      weekdays.appendChild(d);
-
-    });
-
-
-    monthBox.appendChild(weekdays);
-
-
-    /* DAYS */
-
-    const daysBox =
-      document.createElement("div");
-
-    daysBox.className = "days";
-
-
-    let startDay =
-      new Date(year, month, 1).getDay();
-
-    /*
-      JavaScript:
-      Sunday = 0
-
-      We want:
-      Monday = 0
-    */
-
-    startDay =
-      startDay === 0
-        ? 6
-        : startDay - 1;
-
-
-    const totalDays =
-      new Date(
-        year,
-        month + 1,
-        0
-      ).getDate();
-
-
-    /* EMPTY DAYS */
-
-    for (
-      let i = 0;
-      i < startDay;
-      i++
-    ) {
-
-      const empty =
-        document.createElement("div");
-
-      empty.className =
-        "day empty";
-
-      daysBox.appendChild(empty);
-
-    }
-
-
-    /* ACTUAL DAYS */
-
-    for (
-      let date = 1;
-      date <= totalDays;
-      date++
-    ) {
-
-      const day =
-        document.createElement("div");
-
-      day.className = "day";
-
-
-      const number =
-        document.createElement("div");
-
-      number.className =
-        "date-number";
-
-      number.textContent = date;
-
-      day.appendChild(number);
-
-
-      const currentDate =
-        new Date(year, month, date);
-
-      const weekDay =
-        currentDate.getDay();
-
-
-      if (
-        weekDay === 0 ||
-        weekDay === 6
-      ) {
-
-        day.classList.add("weekend");
-
-      }
-
-
-      const key =
-        String(month + 1).padStart(2, "0")
-        + "-"
-        + String(date).padStart(2, "0");
-
-
-      /* GH */
-
-      if (ghHolidays[key]) {
-
-        const gh =
-          document.createElement("div");
-
-        gh.className =
-          "holiday gh";
-
-        gh.innerHTML =
-          `<b>GH</b> ${ghHolidays[key]}`;
-
-        day.appendChild(gh);
-
-      }
-
-
-      /* RH */
-
-      if (rhHolidays[key]) {
-
-        const rh =
-          document.createElement("div");
-
-        rh.className =
-          "holiday rh";
-
-        rh.innerHTML =
-          `<b>RH</b> ${rhHolidays[key]}`;
-
-        day.appendChild(rh);
-
-      }
-
-
-      daysBox.appendChild(day);
-
-    }
-
-
-    monthBox.appendChild(daysBox);
-
-    calendar.appendChild(monthBox);
-
-  }
+document.getElementById("explanation")
+.style.display="none";
 
 }
 
 
-/* =====================================================
-   YEAR SELECTOR
-===================================================== */
+/* =========================
+   ANSWER
+========================= */
 
-document
-  .getElementById("year")
-  .addEventListener("change", function () {
+function answer(button,index){
 
-    createCalendar(
-      Number(this.value)
-    );
+if(answered) return;
 
-  });
+answered=true;
 
+const item =
+questions[currentQuestion];
 
-/* =====================================================
-   GH / RH FILTER
-===================================================== */
+const buttons =
+document.querySelectorAll(".option");
 
-document
-  .getElementById("filter")
-  .addEventListener("change", function () {
+buttons[item.answer]
+.classList.add("correct");
 
-    const selected =
-      this.value;
+if(index !== item.answer){
 
+button.classList.add("wrong");
 
-    document
-      .querySelectorAll(".holiday")
-      .forEach(item => {
+}else{
 
-        if (selected === "all") {
+totalCorrect++;
 
-          item.style.display =
-            "block";
+}
 
-        }
+totalQuestions++;
 
-        else if (selected === "GH") {
+localStorage.setItem(
+"questions",
+totalQuestions
+);
 
-          item.style.display =
-            item.classList.contains("gh")
-              ? "block"
-              : "none";
+localStorage.setItem(
+"correct",
+totalCorrect
+);
 
-        }
+updateStats();
 
-        else if (selected === "RH") {
+document.getElementById("explanation")
+.style.display="block";
 
-          item.style.display =
-            item.classList.contains("rh")
-              ? "block"
-              : "none";
-
-        }
-
-      });
-
-  });
+}
 
 
-/* =====================================================
-   SEARCH
-===================================================== */
+/* =========================
+   NEXT QUESTION
+========================= */
 
-document
-  .getElementById("search")
-  .addEventListener("input", function () {
+function nextQuestion(){
 
-    const text =
-      this.value
-        .toLowerCase()
-        .trim();
+currentQuestion++;
 
+if(currentQuestion >= questions.length){
 
-    document
-      .querySelectorAll(".day")
-      .forEach(day => {
+currentQuestion=0;
 
-        if (text === "") {
+}
 
-          day.style.opacity = "1";
+showQuestion();
 
-        }
-
-        else {
-
-          const content =
-            day.innerText
-              .toLowerCase();
-
-          day.style.opacity =
-            content.includes(text)
-              ? "1"
-              : "0.25";
-
-        }
-
-      });
-
-  });
+}
 
 
-/* =====================================================
-   START
-===================================================== */
+/* =========================
+   STATS
+========================= */
 
-createCalendar(2026);
+function updateStats(){
+
+document.getElementById("questions")
+.textContent =
+totalQuestions;
+
+document.getElementById("correct")
+.textContent =
+totalCorrect;
+
+let accuracy =
+totalQuestions === 0
+? 0
+: Math.round(
+(totalCorrect / totalQuestions)*100
+);
+
+document.getElementById("accuracy")
+.textContent =
+accuracy + "%";
+
+}
+
+
+/* =========================
+   TARGET
+========================= */
+
+function completeTarget(button){
+
+button.textContent="✓ Done";
+
+button.style.background="#64748b";
+
+button.parentElement
+.style.textDecoration="line-through";
+
+}
+
+
+/* =========================
+   TIMER
+========================= */
+
+let timerSeconds=25*60;
+let timerInterval=null;
+
+function updateTimer(){
+
+let minutes =
+Math.floor(timerSeconds/60);
+
+let seconds =
+timerSeconds%60;
+
+document.getElementById("timer")
+.textContent =
+String(minutes).padStart(2,"0")
++
+":"
++
+String(seconds).padStart(2,"0");
+
+}
+
+function startTimer(){
+
+if(timerInterval) return;
+
+timerInterval =
+setInterval(()=>{
+
+if(timerSeconds>0){
+
+timerSeconds--;
+
+updateTimer();
+
+}else{
+
+clearInterval(timerInterval);
+
+timerInterval=null;
+
+alert("🎉 Study session completed!");
+
+}
+
+},1000);
+
+}
+
+function pauseTimer(){
+
+clearInterval(timerInterval);
+
+timerInterval=null;
+
+}
+
+function resetTimer(){
+
+pauseTimer();
+
+timerSeconds=25*60;
+
+updateTimer();
+
+}
+
+
+/* =========================
+   SUBJECT
+========================= */
+
+function loadSubject(subject){
+
+const index =
+questions.findIndex(
+q=>q.subject===subject
+);
+
+if(index !== -1){
+
+currentQuestion=index;
+
+showQuestion();
+
+window.scrollTo({
+top:document.querySelector(".quiz")
+.offsetTop-80,
+behavior:"smooth"
+});
+
+}else{
+
+alert(
+"No questions added for "
++ subject
++ " yet."
+);
+
+}
+
+}
+
+
+/* START */
+
+updateStats();
+
+showQuestion();
 
 </script>
 
 </body>
-</html>
+                        </html>
