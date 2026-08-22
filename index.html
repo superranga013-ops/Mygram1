@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mygram – CISF GH / RH Calendar</title>
+
+<style>
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+               Roboto, Helvetica, Arial, sans-serif;
+  background: #f5f7f9;
+  color: #0f1419;
+}
+
+/* HEADER */
+
+header {
+  background: white;
+  border-bottom: 1px solid #e6ecf0;
+  padding: 22px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-inner {
+  max-width: 1400px;
+  margin: auto;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #1d9bf0;
+}
+
+.subtitle {
+  color: #536471;
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+/* CONTROLS */
+
+.controls {
+  max-width: 1400px;
+  margin: 20px auto;
+  padding: 0 20px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+select,
+input {
+  border: 1px solid #cfd9de;
+  background: white;
+  border-radius: 999px;
+  padding: 12px 16px;
+  font-size: 15px;
+  outline: none;
+}
+
+select:focus,
+input:focus {
+  border-color: #1d9bf0;
+  box-shadow: 0 0 0 2px rgba(29,155,240,.15);
+}
+
+#search {
+  flex: 1;
+  min-width: 220px;
+}
+
+/* LEGEND */
+
+.legend {
+  max-width: 1400px;
+  margin: 0 auto 18px;
+  padding: 0 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.gh-badge {
+  background: #fff1b8;
+  color: #725500;
+}
+
+.rh-badge {
+  background: #d9f5c5;
+  color: #286b16;
+}
+
+/* CALENDAR */
+
+.calendar {
+  max-width: 1400px;
+  margin: auto;
+  padding: 0 20px 40px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* MONTH */
+
+.month {
+  background: white;
+  border: 1px solid #e6ecf0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,.04);
+}
+
+.month-title {
+  background: #1d9bf0;
+  color: white;
+  text-align: center;
+  padding: 11px;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.weekdays,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.weekdays div {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #536471;
+  padding: 8px 2px;
+}
+
+.day {
+  min-height: 70px;
+  border-top: 1px solid #eef1f3;
+  border-right: 1px solid #eef1f3;
+  padding: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.day:nth-child(7n) {
+  border-right: none;
+}
+
+.empty {
+  background: #fafafa;
+}
+
+.date-number {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.weekend .date-number {
+  color: #e0245e;
+}
+
+/* GH / RH */
+
+.holiday {
+  font-size: 9px;
+  line-height: 1.15;
+  padding: 3px 4px;
+  border-radius: 4px;
+  margin-top: 2px;
+  overflow: hidden;
+}
+
+.holiday b {
+  font-size: 9px;
+}
+
+.gh {
+  background: #ffe680;
+  color: #604800;
+}
+
+.rh {
+  background: #b8e986;
+  color: #245d15;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #536471;
+  font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 1100px) {
+  .calendar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .calendar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+
+  header {
+    padding: 18px 15px;
+  }
+
+  .logo {
+    font-size: 26px;
+  }
+
+  .controls {
+    padding: 0 12px;
+  }
+
+  .legend {
+    padding: 0 12px;
+  }
+
+  .calendar {
+    grid-template-columns: 1fr;
+    padding: 0 12px 30px;
+  }
+
+  .month-title {
+    font-size: 18px;
+  }
+
+  .day {
+    min-height: 62px;
+  }
+
+  .holiday {
+    font-size: 10px;
+  }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      My<span>gram</span>
+    </div>
+
+    <div class="subtitle">
+      CISF HQs, New Delhi · GH / RH Calendar
+    </div>
+  </div>
+</header>
+
+
+<div class="controls">
+
+  <select id="year">
+    <option value="2026">2026</option>
+    <option value="2027">2027</option>
+    <option value="2028">2028</option>
+    <option value="2029">2029</option>
+    <option value="2030">2030</option>
+  </select>
+
+  <select id="filter">
+    <option value="all">All Holidays</option>
+    <option value="GH">GH Only</option>
+    <option value="RH">RH Only</option>
+  </select>
+
+  <input
+    id="search"
+    type="search"
+    placeholder="Search holiday..."
+  >
+
+</div>
+
+
+<div class="legend">
+
+  <div class="badge gh-badge">
+    🟨 GH – Gazetted Holiday
+  </div>
+
+  <div class="badge rh-badge">
+    🟩 RH – Restricted Holiday
+  </div>
+
+</div>
+
+
+<div id="calendar" class="calendar"></div>
+
+
+<footer>
+  Mygram · CISF GH / RH Calendar
+</footer>
+
+
+<script>
+
+/* =====================================================
+   CISF 2026 HOLIDAYS
+===================================================== */
+
+const ghHolidays = {
+
+  "01-26": "Republic Day",
+
+  "03-04": "Holi",
+
+  "03-21": "Id-ul-Fitr",
+
+  "03-26": "Ram Navami",
+
+  "03-31": "Mahavir Jayanti",
+
+  "04-03": "Good Friday",
+
+  "05-01": "Buddha Purnima",
+
+  "06-26": "Muharram",
+
+  "08-15": "Independence Day",
+
+  "10-02": "Mahatma Gandhi's Birthday",
+
+  "10-20": "Dussehra",
+
+  "11-08": "Deepavali",
+
+  "12-25": "Christmas Day"
+
+};
+
+
+const rhHolidays = {
+
+  "01-01": "New Year's Day",
+
+  "01-03": "Hazrat Ali's Birthday",
+
+  "01-14": "Makar Sankranti",
+
+  "01-23": "Sri Panchami / Basant Panchami",
+
+  "02-01": "Guru Ravi Das's Birthday",
+
+  "02-12": "Swami Dayananda Saraswati",
+
+  "02-15": "Maha Shivaratri",
+
+  "02-19": "Shiva Ji Jayanti",
+
+  "03-03": "Holika Dahan / Dolayatra",
+
+  "03-19": "Chaitra Sukladi / Gudi Padava / Ugadi",
+
+  "03-19": "Gudi Padava / Ugadi",
+
+  "04-05": "Easter Sunday",
+
+  "04-14": "Tamil New Year's Day / Vaisakhi",
+
+  "04-15": "Vaisakhadi / Bahag Bihu",
+
+  "05-09": "Birthday of Guru Rabindranath Tagore",
+
+  "05-27": "Id-ul-Zuha (Bakrid)",
+
+  "07-16": "Rath Yatra",
+
+  "08-15": "Parsi New Year (Nauraj)",
+
+  "08-26": "Onam / Thiru Onam Day",
+
+  "08-28": "Raksha Bandhan",
+
+  "09-14": "Ganesh Chaturthi / Vinayak Chaturthi",
+
+  "10-18": "Dussehra (Saptami)",
+
+  "10-19": "Dussehra (Mahashtami)",
+
+  "10-20": "Dussehra (Mahanavami)",
+
+  "10-26": "Maharishi Valmiki's Birthday",
+
+  "10-29": "Karaka Chaturthi (Karwa Chouth)",
+
+  "11-08": "Naraka Chaturdasi",
+
+  "11-09": "Govardhan Puja",
+
+  "11-11": "Bhai Duj",
+
+  "11-15": "Pratihar Shashthi / Chhat Puja",
+
+  "11-24": "Guru Teg Bahadur's Martyrdom Day",
+
+  "12-23": "Hazrat Ali's Birthday",
+
+  "12-24": "Christmas Eve"
+
+};
+
+
+/* =====================================================
+   CREATE CALENDAR
+===================================================== */
+
+function createCalendar(year) {
+
+  const calendar = document.getElementById("calendar");
+
+  calendar.innerHTML = "";
+
+  const months = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December"
+  ];
+
+
+  for (let month = 0; month < 12; month++) {
+
+    const monthBox = document.createElement("div");
+
+    monthBox.className = "month";
+
+
+    /* MONTH TITLE */
+
+    const title = document.createElement("div");
+
+    title.className = "month-title";
+
+    title.textContent =
+      `${months[month]} ${year}`;
+
+    monthBox.appendChild(title);
+
+
+    /* WEEKDAYS */
+
+    const weekdays =
+      document.createElement("div");
+
+    weekdays.className = "weekdays";
+
+
+    [
+      "MON",
+      "TUE",
+      "WED",
+      "THU",
+      "FRI",
+      "SAT",
+      "SUN"
+    ].forEach(dayName => {
+
+      const d =
+        document.createElement("div");
+
+      d.textContent = dayName;
+
+      weekdays.appendChild(d);
+
+    });
+
+
+    monthBox.appendChild(weekdays);
+
+
+    /* DAYS */
+
+    const daysBox =
+      document.createElement("div");
+
+    daysBox.className = "days";
+
+
+    let startDay =
+      new Date(year, month, 1).getDay();
+
+    /*
+      JavaScript:
+      Sunday = 0
+
+      We want:
+      Monday = 0
+    */
+
+    startDay =
+      startDay === 0
+        ? 6
+        : startDay - 1;
+
+
+    const totalDays =
+      new Date(
+        year,
+        month + 1,
+        0
+      ).getDate();
+
+
+    /* EMPTY DAYS */
+
+    for (
+      let i = 0;
+      i < startDay;
+      i++
+    ) {
+
+      const empty =
+        document.createElement("div");
+
+      empty.className =
+        "day empty";
+
+      daysBox.appendChild(empty);
+
+    }
+
+
+    /* ACTUAL DAYS */
+
+    for (
+      let date = 1;
+      date <= totalDays;
+      date++
+    ) {
+
+      const day =
+        document.createElement("div");
+
+      day.className = "day";
+
+
+      const number =
+        document.createElement("div");
+
+      number.className =
+        "date-number";
+
+      number.textContent = date;
+
+      day.appendChild(number);
+
+
+      const currentDate =
+        new Date(year, month, date);
+
+      const weekDay =
+        currentDate.getDay();
+
+
+      if (
+        weekDay === 0 ||
+        weekDay === 6
+      ) {
+
+        day.classList.add("weekend");
+
+      }
+
+
+      const key =
+        String(month + 1).padStart(2, "0")
+        + "-"
+        + String(date).padStart(2, "0");
+
+
+      /* GH */
+
+      if (ghHolidays[key]) {
+
+        const gh =
+          document.createElement("div");
+
+        gh.className =
+          "holiday gh";
+
+        gh.innerHTML =
+          `<b>GH</b> ${ghHolidays[key]}`;
+
+        day.appendChild(gh);
+
+      }
+
+
+      /* RH */
+
+      if (rhHolidays[key]) {
+
+        const rh =
+          document.createElement("div");
+
+        rh.className =
+          "holiday rh";
+
+        rh.innerHTML =
+          `<b>RH</b> ${rhHolidays[key]}`;
+
+        day.appendChild(rh);
+
+      }
+
+
+      daysBox.appendChild(day);
+
+    }
+
+
+    monthBox.appendChild(daysBox);
+
+    calendar.appendChild(monthBox);
+
+  }
+
+}
+
+
+/* =====================================================
+   YEAR SELECTOR
+===================================================== */
+
+document
+  .getElementById("year")
+  .addEventListener("change", function () {
+
+    createCalendar(
+      Number(this.value)
+    );
+
+  });
+
+
+/* =====================================================
+   GH / RH FILTER
+===================================================== */
+
+document
+  .getElementById("filter")
+  .addEventListener("change", function () {
+
+    const selected =
+      this.value;
+
+
+    document
+      .querySelectorAll(".holiday")
+      .forEach(item => {
+
+        if (selected === "all") {
+
+          item.style.display =
+            "block";
+
+        }
+
+        else if (selected === "GH") {
+
+          item.style.display =
+            item.classList.contains("gh")
+              ? "block"
+              : "none";
+
+        }
+
+        else if (selected === "RH") {
+
+          item.style.display =
+            item.classList.contains("rh")
+              ? "block"
+              : "none";
+
+        }
+
+      });
+
+  });
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+document
+  .getElementById("search")
+  .addEventListener("input", function () {
+
+    const text =
+      this.value
+        .toLowerCase()
+        .trim();
+
+
+    document
+      .querySelectorAll(".day")
+      .forEach(day => {
+
+        if (text === "") {
+
+          day.style.opacity = "1";
+
+        }
+
+        else {
+
+          const content =
+            day.innerText
+              .toLowerCase();
+
+          day.style.opacity =
+            content.includes(text)
+              ? "1"
+              : "0.25";
+
+        }
+
+      });
+
+  });
+
+
+/* =====================================================
+   START
+===================================================== */
+
+createCalendar(2026);
+
+</script>
+
+</body>
+</html>
